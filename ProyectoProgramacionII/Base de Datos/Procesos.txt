@@ -1,0 +1,221 @@
+﻿-- Proceso para usuarios
+create procedure sp_agregarusuario
+@usuarioid int = 0,
+@nombre varchar(50),
+@correo varchar(50),
+@telefono varchar(15)
+as 
+begin
+ Insert into usuario (ID, Nombre, Correo, Telefono) 
+ values (@usuarioid, @nombre, @correo, @telefono)
+end
+GO
+
+create procedure sp_eliminarusuarios
+@idusuario int = 0
+as
+begin
+  delete from usuario 
+  where ID = @idusuario
+end
+GO
+
+create procedure sp_modificarusuarios
+@usuarioid int = 0,
+@nombre varchar(50),
+@correo varchar(50),
+@telefono varchar(15)
+
+as
+begin
+ update usuario set ID = @usuarioid, Nombre = @nombre, Correo = @correo, Telefono = @telefono 
+ where ID = @usuarioid
+end
+GO
+
+--Proceso para tecnicos
+create procedure sp_agregartecnico
+@tecnicoid int = 0,
+@nombre varchar(50),
+@especialidad varchar(50)
+
+as 
+begin
+ Insert into tecnicos (ID, Nombre, Especialidad) 
+ values (@tecnicoid, @nombre, @especialidad)
+end
+GO
+
+create procedure sp_eliminartecnico
+@tecnicoid int = 0
+as
+begin
+  delete from tecnicos 
+  where ID = @tecnicoid
+end
+GO
+
+
+
+create procedure sp_modificartecnico
+@tecnicoid int = 0,
+@nombre varchar(50),
+@especialidad varchar(50)
+
+as 
+begin
+ update tecnicos set ID = @tecnicoid, Nombre = @nombre, Especialidad = @especialidad 
+ where ID = @tecnicoid
+end
+GO
+
+--Proceso para reparaciones
+create procedure sp_agregarreparacion
+@idReparacion int = 0,
+@idEquipo int = 0,
+@fechasolicitud datetime,
+@Estado varchar(50)
+as
+begin
+Insert into reparaciones (ReparacionID, EquipoID, FechaSolicitud, Estado) 
+values (@idReparacion,@idEquipo,@fechasolicitud,@Estado)
+end
+GO
+
+create procedure sp_eliminarreparacion
+@idReparacion int = 0
+as
+begin
+delete from reparaciones 
+where ReparacionID = @idReparacion
+end
+GO
+
+create procedure sp_actualizarreparacion
+@idReparacion int = 0,
+@IdEquipo int = 0,
+@fechasolicitud datetime,
+@Estado varchar(50)
+
+as
+begin
+update reparaciones set EquipoID = @IdEquipo, FechaSolicitud = @fechasolicitud, Estado = @Estado 
+where ReparacionID = @idReparacion
+end
+GO
+
+--Proceso para Equipos
+create procedure sp_agregarequipo
+@idEquipo int = 0,
+@tipoEquipo varchar (50),
+@modelo varchar (50),
+@idUsuario int = 0
+as
+begin
+Insert into equipos (ID, Tipo, Modelo, UsuarioID) 
+values (@idEquipo,@tipoEquipo,@modelo,@idUsuario)
+end
+GO
+
+create procedure sp_eliminarequipo
+@idEquipo int = 0
+
+as
+begin
+delete from equipos 
+where ID = @idEquipo
+end
+GO
+
+create procedure sp_modificarequipo
+@idEquipo int = 0,
+@tipoEquipo varchar(50),
+@modelo varchar(50),
+@idUsuario int = 0
+
+as
+begin
+update equipos set Tipo = @tipoEquipo, Modelo = @modelo, UsuarioID = @idUsuario 
+where ID = @idEquipo
+end
+GO
+
+--Procesos para Detalles Reparaciones
+create procedure sp_agregardetalles
+@detalleid int = 0,
+@idreparacion int = 0,
+@descripcion varchar(100),
+@fechaInicio datetime,
+@fechaFin datetime
+as
+begin
+Insert into detallesreparacion (DetalleID, ReparacionID, Descripcion, FechaInicio, FechaFin) 
+values (@detalleid,@idreparacion,@descripcion,@fechaInicio,@fechaFin)
+end
+GO
+
+create procedure sp_eliminardetalles
+@idDetalle int = 0
+as
+begin
+delete from detallesreparacion 
+where DetalleID = @idDetalle
+end
+GO
+
+create procedure sp_modificardetalles
+@idReparacion int = 0,
+@descripcion varchar(100),
+@fechaInicio datetime,
+@fechaFin datetime,
+@idDetalle int = 0
+as
+begin
+update detallesreparacion set ReparacionID = @idReparacion, Descripcion = @descripcion, FechaInicio = @fechaInicio, FechaFin = @fechaFin 
+where DetalleID = @idDetalle
+end
+GO
+
+-- Proceso para asignaciones
+create procedure sp_agregarasignacion
+@asignacionid int = 0,
+@reparacionid int = 0,
+@tecnicoid int = 0,
+@fechaasignacion datetime
+as
+begin
+Insert into asignaciones (AsignacionID, ReparacionID, TecnicoID, Fecha) 
+values (@asignacionid,@reparacionid,@tecnicoid,@fechaasignacion)
+end
+GO
+
+create procedure sp_eliminarasignacion
+@idAsignacion int = 0
+as
+begin
+delete from asignaciones 
+where AsignacionID = @idAsignacion
+end
+GO
+
+create procedure sp_modificarasignacion
+@ReparacionID int = 0,
+@TecnicoID int = 0,
+@Fecha  datetime,
+@AsignacionID int = 0
+as
+begin
+update asignaciones set ReparacionID = @ReparacionID, TecnicoID = @TecnicoID, Fecha = @Fecha 
+where AsignacionID = @AsignacionID
+end
+GO
+
+--Proceso para el login
+create procedure sp_login
+@usuario varchar(50),
+@clave varchar(50)
+as
+begin
+ select count(*) from login where Usuario = @usuario and Clave = @clave
+end
+GO

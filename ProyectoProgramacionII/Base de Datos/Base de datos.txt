@@ -1,0 +1,67 @@
+﻿Create database Proyecto
+
+use Proyecto
+
+-- Tabla para usuarios
+create table usuario
+(
+ID int primary key,
+Nombre varchar(50) not null,
+Correo varchar (50) not null,
+Telefono varchar(15) null
+)
+
+--Tabla de equipos
+create table equipos
+(
+ID int primary key,
+Tipo varchar(50) not null,
+Modelo varchar(50) null,
+UsuarioID int foreign key references usuario(ID)
+)
+
+--Tabla reparaciones
+create table reparaciones
+(
+ReparacionID int primary key,
+EquipoID int foreign key references equipos(ID),
+FechaSolicitud DATETIME DEFAULT GETDATE(),
+Estado varchar(50) not null,
+)
+
+--Tabla Detalle de reparaciones
+create table detallesreparacion
+(
+DetalleID int primary key,
+ReparacionID int foreign key references reparaciones(ReparacionID),
+Descripcion varchar(100),
+FechaInicio DATETIME DEFAULT GETDATE(),
+FechaFin DATETIME DEFAULT GETDATE() null
+)
+
+--Tabla Tecnicos
+create table tecnicos
+(
+ID int primary key,
+Nombre varchar(50),
+Especialidad varchar(50),
+)
+
+--Tabla Asignaciones
+create table asignaciones
+(
+AsignacionID int primary key,
+ReparacionID int foreign key references reparaciones(ReparacionID),
+TecnicoID int foreign key references tecnicos(ID),
+Fecha DATETIME DEFAULT GETDATE(), --se rellena el campo con la fecha y hora en la que se hizo la asignacion
+)
+
+--Tabla para el login
+create table login
+(
+ID int primary key,
+Usuario varchar(50) not null unique,
+Clave varchar(50) not null
+)
+
+insert into login (ID, Usuario, Clave) values (1, 'admin', '1234')
